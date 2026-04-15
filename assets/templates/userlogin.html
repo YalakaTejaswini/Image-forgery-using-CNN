@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="padding-top:5%;">
+    <h2 align="center">User Login </h2>
+    <br>
+    <form class="form-horizontal" action="{% url 'userlogin' %}" style="padding-left:30%;" method="post">
+        {% csrf_token %}
+      <div class="form-group">
+        
+        <div class="col-sm-7">
+          <input type="text" class="form-control"  placeholder="Enter Username" name="username">
+        </div>
+      </div>
+      <br>
+      <div class="form-group">
+
+        <div class="col-sm-7">          
+          <input type="password" class="form-control" id="pwd" placeholder="Enter password" name="pwd">
+        </div>
+      </div>
+      
+        </div>
+
+      </div>
+      <br>
+      <div class="form-group" style="padding-left: 40%;">        
+        <div class="col-sm-offset-2 col-sm-10">
+          <button type="submit" class="btn btn-outline-primary ">Submit</button>&nbsp;&nbsp;&nbsp;
+          <button type="reset" class="btn btn-outline-primary">Reset</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  {% if messages %}
+                            {% for mes in messages %}
+                            <font color="red">{{mes}}</font>
+                            {% endfor %}
+                            {% endif %}
+
+{% endblock %}

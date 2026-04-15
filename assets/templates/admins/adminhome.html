@@ -1,0 +1,50 @@
+{% extends 'admins/adminbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container">
+    <div class="row">
+            <div class="col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h3 class="thin text-center" style="color:black; margin-top:5%;">Image Forgery Detection</h3>
+                        <p class="text-center text-muted">
+
+                             {% if messages %}
+                    {% for message in messages %}
+                    <font color='red'> {{ message }}</font>
+                    {% endfor %}
+                    {% endif %}
+                            
+                    
+                            <p style="font-family: 'Arial', sans-serif; font-size:large; color:rgba(5, 2, 2, 0.902); margin-top:10%; margin-right:5%;" >
+                                
+                                Image forgery detection using Convolutional Neural Networks 
+                                (CNNs) involves training a model to distinguish between authentic
+                                and forged images. Forgery can take various forms, such as copy-move
+                                forgery, splicing, and retouching. Here's a general outline of the steps
+                                you might take to implement image forgery detection using a CNN 
+
+                         
+                            
+                        </p>
+                        
+                                  
+                        </p>
+                        <hr>
+
+                      
+                    </div>
+                </div>
+
+            </div>
+
+        </article>
+        <!-- /Article -->
+
+    </div>
+    <div style="float:right;  margin-top:-20%; margin-left:-70%; height: 500px; width: 390px;; color:black; ">
+        <img src="{% static 'images/admin.png' %}" alt="path error"> 
+    </div>
+{% endblock %}

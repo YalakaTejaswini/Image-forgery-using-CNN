@@ -1,0 +1,46 @@
+{% extends 'admins/adminbase.html' %}
+
+{% block content %}
+
+<div class="container mt-3">
+    <h2 align="center">Register Users</h2>
+                
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+            <th>Id</th>
+          <th>Name</th>
+          <th>UserName</th>
+          <th>Email</th>
+          <th>Mobile_No</th>
+          <th>City</th>
+          <th>Locality</th>
+          <th>status</th>
+          <th>Activate</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in details%}
+        <tr>
+          <td>{{i.id}}</td>
+          <td>{{i.name}}</td>
+          <td>{{i.username}}</td>
+          <td>{{i.email}}</td>
+          <td>{{i.mobile_no}}</td>
+          <td>{{i.city}}</td>
+          <td>{{i.locality}}</td>
+          <td>{{i.status}}</td>
+          {% if i.status == 'waiting' %}
+          <td><a class="btn-link" href="/activateuser/?uid={{i.id}}">Activate</a></td>
+          {% else %}
+          <td>Activated</td>
+          {% endif%}
+           <td><a class="btn-link" href="/deleteuser/?uid={{i.id}}">Delete</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  
+{% endblock%}

@@ -1,0 +1,43 @@
+{% extends 'Users/userbase.html' %}
+
+{% block content %}
+
+<div class="container">
+    <div class="row">
+        <!-- Form Column -->
+        <div class="col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-default">
+                <div class="panel-body">
+                    <h3 class="thin text-center"></h3>
+                    <!-- <h2 align="center" style="color: aquamarine;">Predication Page</h2> -->
+                    <p>
+                        <center>
+                            <div class="col-sm-7 contact-right">
+                                <form action="{% url 'predication' %}" method="POST" class="text-primary" style="width:100%" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <div class="form-group row">
+                                        <div class="col-md-12">
+                                            <strong>Select an Image</strong>
+                                            <input type="file" name='path1' id="Name" class="form-control wow fadeInUp" accept="image/*" required placeholder="Select an Image to Upload" />
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="form-group">
+                                        <input type="submit" name="submit" value="Submit" class="btn btn-success wow fadeInUp" />
+                                    </div>
+                                </form>
+                            </div>
+                        </center>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+
+        <h2>The Predication Result is:{{result}} </h2>
+        <!-- Predicted Image Column -->
+        
+        <!-- /Predicted Image Column -->
+    </div>
+</div> <!-- /container -->
+ {% endblock %}

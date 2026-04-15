@@ -1,0 +1,51 @@
+{%extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container">
+    <div class="row">
+            <div class="col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <h3 class="thin text-center" style="color:black; margin-top:5%;">Image Forgery Detection</h3>
+                        <p class="text-center text-muted">
+
+                             {% if messages %}
+                    {% for message in messages %}
+                    <font color='red'> {{ message }}</font>
+                    {% endfor %}
+                    {% endif %}
+                            {{msg}}
+                    
+                            <p style="font-family: 'Arial', sans-serif; font-size:large; color:rgba(5, 2, 2, 0.902); margin-top:10%; margin-right:5%;" >
+                                
+                                Detecting image forgery using Convolutional Neural Networks (CNNs)
+                                involves training a model to distinguish between authentic and 
+                                manipulated images based on their features. Here's a general 
+                                outline of the steps you can follow to implement an image forgery detection system 
+                                Design a CNN architecture suitable for image classification. You might use popular
+                                architectures like VGG, ResNet, or custom-designed models.Consider using pre-trained 
+                                models and fine-tuning on your dataset to improve performance.Water-soaked spots on leaves which are delimited by leaf veins, 
+                                giving them an angular appearance
+
+                         
+                            
+                        </p>
+                        
+                                  
+                        </p>
+                        <hr>
+
+                      
+                    </div>
+                </div>
+
+            </div>
+
+        </article>
+        <!-- /Article -->
+
+    </div>
+    <div style="float:right;  margin-top:-30%; margin-left:-70%; height: 500px; width: 390px;; color:black; ">
+        <img src="{% static 'images/img.jpg' %}" alt="path error"> 
+    </div>
+{% endblock%}

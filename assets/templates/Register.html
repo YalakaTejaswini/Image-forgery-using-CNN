@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" >
+    <div class="row">
+            <div class="col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                       <h3 align="center">
+                        User Register Form
+                       </h3>
+                        
+                      <center>
+                        <form action="{% url 'register' %}"  method="post" >
+                            
+                             {% csrf_token %}
+                            
+                                    <table>
+                                
+                                        <tr>
+                                            <td >Name</td>
+                                            <td>{{forms.name}}</td>
+                                        </tr>
+
+                                        <tr>
+                                         <td >Username</td>
+                                         <td>{{forms.username}}</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td >Password</td>
+                                            <td>{{forms.password}}</td>
+                                        </tr>
+                                    
+                                    
+                        
+                                        <tr>
+                                            <td>Mobile_No</td>
+                                            <td>{{forms.mobile_no}}</td>
+                                        </tr>
+                        
+                                        <tr>
+                                        <td >Email</td>
+                                        <td>{{forms.email}}</td>
+                                        </tr>
+                        
+                                        <tr>
+                                        <td >City</td>
+                                        <td>{{forms.city}}</td>
+                                        </tr>
+                                    
+                                        <tr>
+                                        <td >Locality</td>
+                                        <td>{{forms.locality}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td></td>
+                                            <td>{{forms.status}}</td>
+                                        </tr>
+
+                                        <td></td>
+                                        <td></td>
+                                        <td>
+                                            <button class="btn btn-block btn-primary text-white py-3 px-5"style="margin-right:15%;"
+                                                    type="submit">
+                                                Register
+                                            </button>
+                                        
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="form-group mt-3">
+                                                <span>&nbsp;</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+            
+                    
+                                    </table>
+
+                        </form>
+                        {% if messages %}
+                        {% for mes in messages %}
+                        <font color="red">{{mes}}</font>
+                        {% endfor %}
+                        {% endif %}
+                        </center>
+                   </div>
+                </div>
+            </div>
+      </div>
+ </div>
+{% endblock %}
